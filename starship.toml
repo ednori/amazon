@@ -1,0 +1,130 @@
+# ── Basic identity & shell state ────────────────────────────────────────────
+[username]
+show_always = true
+format      = "[$user](bold white)"
+
+# [hostname]
+# ssh_only   = false
+# format     = "@[$hostname](bold #E06C75) "
+
+[hostname]
+ssh_only   = false
+format     = "@[macos](bold #E06C75) "
+
+[character]
+success_symbol = "[λ](bold #98C379)"
+error_symbol   = "[λ](bold #E06C75)"
+vicmd_symbol   = "[λ](bold #E5C07B)"
+
+
+# ── Version managers & runtimes ────────────────────────────────────────────
+[nodejs]
+symbol = " "
+style  = "bold #3C873A"
+
+[python]
+symbol = " "
+style  = "bold #3776AB"
+
+[lua]
+symbol = " "
+style  = "bold #51A0CF"
+
+# [deno]
+# symbol = "⚡️ "
+# style  = "bold #2D2D2D"
+# format = "[$symbol($version )]($style)"
+
+[julia]
+symbol = " "
+style  = "bold #9558B2"
+
+[php]
+symbol = " "
+style  = "bold #777BB4"
+
+[java]
+symbol = " "
+style  = "bold #5382A1"
+
+[dotnet]
+symbol = " "
+style  = "bold #512BD4"
+
+[rust]
+symbol = " "
+style  = "bold #DEA584"
+
+[golang]
+symbol = " "
+style  = "bold #61AFEF"
+
+[haskell]
+symbol = " "
+style  = "bold #5E5086"
+
+[ruby]
+symbol = " "
+style  = "bold #CC342D"
+
+[swift]
+symbol = " "
+style  = "bold #F05138"
+
+[elixir]
+symbol = " "
+style  = "bold #6E4A7E"
+
+[erlang]
+symbol = " "
+style  = "bold #B83998"
+
+# ── Cloud & container contexts ─────────────────────────────────────────────
+[aws]
+symbol = " "
+style  = "bold #FF9900"
+
+[docker_context]
+symbol = " "
+style  = "bold #2496ED"
+format = "[$symbol ]($style)$path"
+detect_files      = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_extensions = ["Dockerfile"]
+
+[kubernetes]
+symbol = " "
+style  = "bold #326CE5"
+format = "[$symbol($context )]($style) "
+
+# ── Other handy modules ────────────────────────────────────────────────────
+[jobs]
+symbol           = " "
+style            = "bold #D19A66"
+number_threshold = 1
+format           = "[$symbol]($style) $number"
+
+[cmd_duration]
+min_time = 500
+style    = "bold yellow"
+format   = "took [$duration]($style) "
+
+[env_var]
+variable = "NODE_ENV"
+symbol   = " "
+style    = "bold #E5C07B"
+format   = "[$symbol$env_value]($style) "
+disabled = false
+
+[custom.heavy_dir]
+when     = "pwd | grep -q '/starship'"
+command  = "echo '🚧 HEAVY PROJECT 🚧'"
+style    = "bold red"
+format   = "[$output]($style) "
+
+# ── Disable unused defaults ────────────────────────────────────────────────
+
+[package]
+disabled = false  # re-enable default package if you want
+
+# End of starship.toml
+
